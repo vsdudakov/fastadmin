@@ -2,6 +2,27 @@
 
 All notable changes to FastAdmin are documented in this file.
 
+## 0.10.1
+
+### Fixes
+
+- **UUID user ids**: a user whose primary key is a UUID can sign in on
+  SQLAlchemy again. The session token stores the id as a string, and
+  `get_user_id_from_session_id` passed that string to the ORM, so SQLAlchemy's
+  `Uuid` type raised `AttributeError: 'str' object has no attribute 'hex'` and
+  `/api/me` and `/api/configuration` answered 500 right after a successful
+  sign-in. The id is now turned back into a `UUID`; a token whose id is not a
+  valid UUID is treated as an invalid session (#146, fixes #144).
+
+  Note: `get_obj` and your `has_*_permission` overrides now receive a `UUID`,
+  not its string form, for UUID users, as their annotations always said. Code
+  that compared `user_id` with a string needs to compare with a `UUID`.
+
+### CI
+
+- Releases are published to PyPI with trusted publishing (OIDC) instead of an
+  API token (#145).
+
 ## 0.10.0
 
 ### Features
