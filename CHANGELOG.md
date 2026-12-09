@@ -25,6 +25,8 @@ All notable changes to FastAdmin are documented in this file.
 
 ### Dependencies
 
+- Python 3.14 is supported: CI tests on 3.12, 3.13 and 3.14, and the
+  package declares it.
 - Python: every locked dependency is at its latest release, among them
   FastAPI 0.166, Django 6.1, SQLAlchemy 2.1, Tortoise ORM 1.1.9, Pony 0.7.20,
   Yara ORM 1.19, PyJWT 2.15, ruff 0.17 and ty 1.3. The supported version ranges
