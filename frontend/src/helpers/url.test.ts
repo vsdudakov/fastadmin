@@ -22,11 +22,15 @@ describe("isSafeUrl", () => {
 
 describe("toSafeFileUrl", () => {
   it("returns absolute http(s) URLs unchanged", () => {
-    expect(toSafeFileUrl("https://cdn/a.png", "http://srv")).toBe("https://cdn/a.png");
+    expect(toSafeFileUrl("https://cdn/a.png", "http://srv")).toBe(
+      "https://cdn/a.png",
+    );
   });
 
   it("prefixes the server domain for relative paths", () => {
-    expect(toSafeFileUrl("/media/a.png", "http://srv")).toBe("http://srv/media/a.png");
+    expect(toSafeFileUrl("/media/a.png", "http://srv")).toBe(
+      "http://srv/media/a.png",
+    );
   });
 
   it("returns undefined for dangerous schemes", () => {

@@ -95,11 +95,31 @@ const renderWidget = (
 ) =>
   render(
     <ConfigProvider>
-      <ThemeContext.Provider value={{ mode, preference: mode, setPreference: vi.fn() }}>
+      <ThemeContext.Provider
+        value={{ mode, preference: mode, setPreference: vi.fn() }}
+      >
         <DashboardChartWidget modelName="Order" widgetAction={widgetAction} />
       </ThemeContext.Provider>
     </ConfigProvider>,
   );
+
+// A stand-in widget that reports a plain value, defined once at module level
+// (a component defined inside a test is a new type on every render).
+const CustomWidget = ({
+  onChange,
+  ...props
+}: {
+  onChange: (value: string) => void;
+  [key: string]: unknown;
+}) => (
+  <button
+    type="button"
+    data-testid={String(props["data-testid"])}
+    onClick={() => onChange("direct-value")}
+  >
+    Custom
+  </button>
+);
 
 describe("DashboardWidget", () => {
   afterEach(() => {
@@ -295,22 +315,6 @@ describe("DashboardWidget", () => {
   });
 
   it("handles default widget onChange branch", async () => {
-    const CustomWidget = ({
-      onChange,
-      ...props
-    }: {
-      onChange: (value: string) => void;
-      [key: string]: unknown;
-    }) => (
-      <button
-        type="button"
-        data-testid={String(props["data-testid"])}
-        onClick={() => onChange("direct-value")}
-      >
-        Custom
-      </button>
-    );
-
     mockUseQuery.mockReturnValue({
       isLoading: false,
       data: { data: [] } as IWidgetActionResponse,

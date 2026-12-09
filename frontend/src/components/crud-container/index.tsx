@@ -152,13 +152,13 @@ export const CrudContainer: React.FC<ICrudContainer> = ({
     extra: preference === key ? <CheckOutlined /> : undefined,
   }));
 
-  const languageMenuItems = (
-    Object.keys(resources) as TLanguage[]
-  ).map((key) => ({
-    key: `language-${key}`,
-    label: languageNames[key],
-    extra: language === key ? <CheckOutlined /> : undefined,
-  }));
+  const languageMenuItems = (Object.keys(resources) as TLanguage[]).map(
+    (key) => ({
+      key: `language-${key}`,
+      label: languageNames[key],
+      extra: language === key ? <CheckOutlined /> : undefined,
+    }),
+  );
 
   const hasSections = configuration.models.some(
     (m: IModel) => m.menu_section && m.menu_section.trim().length > 0,
@@ -380,7 +380,8 @@ export const CrudContainer: React.FC<ICrudContainer> = ({
                     },
                     {
                       key: "theme",
-                      icon: mode === "dark" ? <MoonOutlined /> : <SunOutlined />,
+                      icon:
+                        mode === "dark" ? <MoonOutlined /> : <SunOutlined />,
                       label: _t("Theme"),
                       children: themeMenuItems,
                     },
