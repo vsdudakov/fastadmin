@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { Cards } from "@/components/table-or-cards/cards";
@@ -70,7 +70,8 @@ describe("Cards", () => {
     fireEvent.click(screen.getByRole("button", { name: "Collapse" }));
     expect(screen.queryByText("expanded-Alice")).toBeNull();
 
-    fireEvent.click(screen.getByTitle("2"));
+    // The pager item's click handler sits on its link, not on the <li>.
+    fireEvent.click(within(screen.getByTitle("2")).getByText("2"));
     expect(onTableChange).toHaveBeenCalledWith(
       { current: 2, pageSize: 10 },
       {},

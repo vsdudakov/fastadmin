@@ -24,7 +24,7 @@ export const JsonTextArea: React.FC<IJsonTextAreaProps> = ({
   const rowsCount = jsonValue?.split(/\r\n|\r|\n/)?.length;
   return (
     <Input.TextArea
-      rows={rowsCount > 30 ? 30 : rowsCount}
+      rows={Math.min(rowsCount, 30)}
       value={jsonValue}
       onChange={onChange}
       style={{

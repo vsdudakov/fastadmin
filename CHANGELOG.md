@@ -23,6 +23,22 @@ All notable changes to FastAdmin are documented in this file.
 - Releases are published to PyPI with trusted publishing (OIDC) instead of an
   API token (#145).
 
+### Dependencies
+
+- Python 3.14 is supported: CI tests on 3.12, 3.13 and 3.14, and the
+  package declares it.
+- Python: every locked dependency is at its latest release, among them
+  FastAPI 0.166, Django 6.1, SQLAlchemy 2.1, Tortoise ORM 1.1.9, Pony 0.7.20,
+  Yara ORM 1.19, PyJWT 2.15, ruff 0.17 and ty 1.3. The supported version ranges
+  in `pyproject.toml` are unchanged. The build backend is `uv_build` 0.13.
+- Frontend: every package is at its latest release, among them antd 6.7,
+  React 19.3, i18next 27 with react-i18next 18, query-string 10, Vite 8.4,
+  Vitest 5, jsdom 31, Biome 2.6 and ESLint 10.16. The bundled admin UI is
+  rebuilt with them.
+- TypeScript 7 type-checks and builds the frontend (`tsc`). typescript-eslint
+  does not run on TypeScript 7 yet, so ESLint keeps the TypeScript 6 API
+  through `@typescript/typescript6`, installed under the `typescript` name.
+
 ## 0.10.0
 
 ### Features

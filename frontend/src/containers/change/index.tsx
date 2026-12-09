@@ -32,10 +32,7 @@ import {
   transformDataToServer,
 } from "@/helpers/transform";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import {
-  EFieldWidgetType,
-  EModelPermission,
-} from "@/interfaces/configuration";
+import { EFieldWidgetType, EModelPermission } from "@/interfaces/configuration";
 import { ConfigurationContext } from "@/providers/ConfigurationProvider";
 
 export const Change: React.FC = () => {

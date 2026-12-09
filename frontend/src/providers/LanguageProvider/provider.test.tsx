@@ -1,9 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useContext } from "react";
 import { afterEach, describe, expect, it } from "vitest";
-
-import { defaultConfiguration } from "@/providers/ConfigurationProvider";
-import { ConfigurationContext } from "@/providers/ConfigurationProvider";
+import {
+  ConfigurationContext,
+  defaultConfiguration,
+} from "@/providers/ConfigurationProvider";
 
 import { LanguageContext } from ".";
 import { LanguageProvider } from "./provider";

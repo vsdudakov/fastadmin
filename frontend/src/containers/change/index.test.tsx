@@ -3,10 +3,7 @@ import type React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Change } from "@/containers/change";
-import {
-  EFieldWidgetType,
-  EModelPermission,
-} from "@/interfaces/configuration";
+import { EFieldWidgetType, EModelPermission } from "@/interfaces/configuration";
 import { ConfigurationContext } from "@/providers/ConfigurationProvider";
 
 const {
