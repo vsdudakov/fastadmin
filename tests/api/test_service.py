@@ -107,6 +107,18 @@ async def test_get_user_id_from_session_id_rejects_malformed_user_id(monkeypatch
     admin_model.get_obj.assert_not_awaited()
 
 
+async def test_get_user_id_from_session_id_rejects_deleted_uuid_user(monkeypatch):
+    """A valid token whose UUID user no longer exists is not a session; get_obj gets the UUID."""
+    user_id = uuid4()
+    admin_model = SimpleNamespace(authenticate=AsyncMock(return_value=user_id), get_obj=AsyncMock(return_value=None))
+    monkeypatch.setattr("fastadmin.api.service.get_admin_model", lambda _model: admin_model)
+
+    token = await ApiService().sign_in(None, SignInInputSchema(username="u", password="p"))
+
+    assert await get_user_id_from_session_id(token) is None
+    admin_model.get_obj.assert_awaited_once_with(user_id)
+
+
 async def test_get_user_id_from_session_id_sqlalchemy_uuid_primary_key(monkeypatch):
     """A SQLAlchemy model with a UUID primary key can load the signed-in user (#144)."""
     from sqlalchemy import Uuid
