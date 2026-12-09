@@ -14,7 +14,10 @@ export const isSafeUrl = (value: unknown): value is string => {
 // Resolve a stored file value to a safe display URL, prefixing the server
 // domain for site-relative paths. Returns undefined when the value is not a
 // safe URL, so callers can omit the link entirely.
-export const toSafeFileUrl = (value: string, serverDomain: string): string | undefined => {
+export const toSafeFileUrl = (
+  value: string,
+  serverDomain: string,
+): string | undefined => {
   if (SAFE_ABSOLUTE.test(value)) return value;
   if (value.startsWith("/")) return `${serverDomain}${value}`;
   return undefined;

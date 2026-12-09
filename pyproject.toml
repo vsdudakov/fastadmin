@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.11,<0.12"]
+requires = ["uv_build>=0.13,<0.14"]
 build-backend = "uv_build"
 
 [project]
@@ -149,7 +149,7 @@ python-version = "3.12"
 # The admin base classes are ORM-agnostic and work with `Any`-typed model
 # objects, so dynamic attribute access is pervasive by design. These two rules
 # mirror the error codes the previous mypy setup disabled.
-unresolved-attribute = "ignore"
+missing-attribute = "ignore"
 invalid-assignment = "ignore"
 
 [tool.basedpyright]

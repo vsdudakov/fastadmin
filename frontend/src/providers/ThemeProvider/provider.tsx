@@ -40,9 +40,8 @@ const getInitialPreference = (): ThemePreference => {
 };
 
 export const ThemeProvider: React.FC<IThemeProviderProps> = ({ children }) => {
-  const [preference, setPreference] = useState<ThemePreference>(
-    getInitialPreference,
-  );
+  const [preference, setPreference] =
+    useState<ThemePreference>(getInitialPreference);
   const [systemMode, setSystemMode] = useState<ThemeMode>(getSystemMode);
 
   const mode: ThemeMode = preference === "system" ? systemMode : preference;

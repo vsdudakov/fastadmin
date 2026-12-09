@@ -251,7 +251,7 @@ class ApiService:
                     raise AdminApiException(422, detail=f"Search by {field} is not allowed")
 
         exclude_filter_fields = ("search", "sort_by", "offset", "limit")
-        query_filters: dict[tuple[str, str], bool | str | None | list] | None = None
+        query_filters: dict[tuple[str, str], bool | str | list | None] | None = None
         if query_params.filters:
             self._validate_filters(admin_model, query_params.filters, exclude_filter_fields, fields)
             query_filters = build_query_filters(
@@ -319,7 +319,7 @@ class ApiService:
         self._bind_admin_context(admin_model, request=request, user=current_user)
         await self._require_permission(admin_model, "has_add_permission", current_user_id)
         try:
-            return await admin_model.save_model(None, payload)  # ty: ignore[invalid-return-type]
+            return await admin_model.save_model(None, payload)  # ty: ignore[invalid-explicit-return]
         except AdminApiException:
             raise
         except Exception as e:
@@ -426,7 +426,7 @@ class ApiService:
             else:
                 upload_file_fn = sync_to_async(admin_model.upload_file)  # type: ignore [arg-type]
 
-            return await upload_file_fn(  # ty: ignore[invalid-return-type]
+            return await upload_file_fn(  # ty: ignore[invalid-explicit-return]
                 field_name,
                 file_name,
                 file_content,
@@ -479,7 +479,7 @@ class ApiService:
                     raise AdminApiException(422, detail=f"Search by {field} is not allowed")
 
         exclude_filter_fields = ("search", "sort_by", "offset", "limit")
-        query_filters: dict[tuple[str, str], bool | str | None | list] | None = None
+        query_filters: dict[tuple[str, str], bool | str | list | None] | None = None
         if query_params.filters:
             self._validate_filters(admin_model, query_params.filters, exclude_filter_fields, fields)
             query_filters = build_query_filters(

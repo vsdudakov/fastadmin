@@ -70,11 +70,31 @@ const renderWidget = (
 ) =>
   render(
     <ConfigProvider>
-      <ThemeContext.Provider value={{ mode, preference: mode, setPreference: vi.fn() }}>
+      <ThemeContext.Provider
+        value={{ mode, preference: mode, setPreference: vi.fn() }}
+      >
         <DashboardActionWidget modelName="Order" widgetAction={widgetAction} />
       </ThemeContext.Provider>
     </ConfigProvider>,
   );
+
+// A stand-in widget that reports a plain value, defined once at module level
+// (a component defined inside a test is a new type on every render).
+const CustomWidget = ({
+  onChange,
+  ...props
+}: {
+  onChange: (value: string) => void;
+  [key: string]: unknown;
+}) => (
+  <button
+    type="button"
+    data-testid={String(props["data-testid"])}
+    onClick={() => onChange("direct-value")}
+  >
+    Custom
+  </button>
+);
 
 describe("DashboardWidget", () => {
   afterEach(() => {
@@ -172,7 +192,9 @@ describe("DashboardWidget", () => {
     });
     await screen.findByText(/after/);
     // The refresh reused the exact query captured on the run.
-    expect(mockPostFetcher.mock.calls[1]).toEqual(mockPostFetcher.mock.calls[0]);
+    expect(mockPostFetcher.mock.calls[1]).toEqual(
+      mockPostFetcher.mock.calls[0],
+    );
   });
 
   it("filters results, supports reset and copy to clipboard", async () => {
@@ -184,12 +206,12 @@ describe("DashboardWidget", () => {
       ],
     } as IWidgetActionResponse);
 
-    const originalNavigator = globalThis.navigator;
     const clipboardWrite = vi.fn();
-    (globalThis as unknown as { navigator: Navigator }).navigator = {
-      ...originalNavigator,
+    // jsdom's navigator is read-only, so stub the global instead of assigning it.
+    vi.stubGlobal("navigator", {
+      ...globalThis.navigator,
       clipboard: { writeText: clipboardWrite },
-    } as unknown as Navigator;
+    });
     const messageSpy = vi
       .spyOn(message, "success")
       .mockImplementation(() => "success" as unknown as MessageType);
@@ -234,7 +256,7 @@ describe("DashboardWidget", () => {
       expect(screen.queryByRole("button", { name: /Copy/i })).toBeNull();
     });
 
-    (globalThis as any).navigator = originalNavigator;
+    vi.unstubAllGlobals();
     messageSpy.mockRestore();
   });
 
@@ -247,12 +269,12 @@ describe("DashboardWidget", () => {
       ],
     } as IWidgetActionResponse);
 
-    const originalNavigator = globalThis.navigator;
     const clipboardWrite = vi.fn();
-    (globalThis as unknown as { navigator: Navigator }).navigator = {
-      ...originalNavigator,
+    // jsdom's navigator is read-only, so stub the global instead of assigning it.
+    vi.stubGlobal("navigator", {
+      ...globalThis.navigator,
       clipboard: { writeText: clipboardWrite },
-    } as unknown as Navigator;
+    });
 
     const messageSpy = vi
       .spyOn(message, "success")
@@ -294,27 +316,11 @@ describe("DashboardWidget", () => {
       expect(messageSpy).toHaveBeenCalledWith("Results copied to clipboard");
     });
 
-    (globalThis as any).navigator = originalNavigator;
+    vi.unstubAllGlobals();
     messageSpy.mockRestore();
   });
 
   it("handles default widget onChange branch", async () => {
-    const CustomWidget = ({
-      onChange,
-      ...props
-    }: {
-      onChange: (value: string) => void;
-      [key: string]: unknown;
-    }) => (
-      <button
-        type="button"
-        data-testid={String(props["data-testid"])}
-        onClick={() => onChange("direct-value")}
-      >
-        Custom
-      </button>
-    );
-
     mockPostFetcher.mockResolvedValue({ data: [] } as IWidgetActionResponse);
     mockGetWidgetCls.mockReturnValue([
       CustomWidget,

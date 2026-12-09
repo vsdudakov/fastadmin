@@ -1,5 +1,7 @@
 import logging
+from collections.abc import Callable
 from datetime import date, time
+from typing import Any
 
 from flask import Blueprint
 from flask.json.provider import DefaultJSONProvider
@@ -12,11 +14,15 @@ from fastadmin.settings import ROOT_DIR
 logger = logging.getLogger(__name__)
 
 
+def _json_default(o: Any) -> Any:
+    if isinstance(o, date | time):
+        return o.isoformat()
+    return DefaultJSONProvider.default(o)
+
+
 class JSONProvider(DefaultJSONProvider):
-    def default(self, o):
-        if isinstance(o, date | time):
-            return o.isoformat()
-        return super().default(o)
+    # Flask declares ``default`` as a plain callable attribute, so it is overridden as one.
+    default: Callable[[Any], Any] = staticmethod(_json_default)
 
 
 app = Blueprint(

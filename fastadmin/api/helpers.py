@@ -25,7 +25,7 @@ def sanitize_filter_value(
     value: str | list,
     field: ModelFieldWidgetSchema | None = None,
     condition: str = "exact",
-) -> bool | None | str | list:
+) -> bool | str | list | None:
     """Sanitize value (string or list for __in filters).
 
     :params value: a value (str or list of str for __in).
@@ -104,7 +104,7 @@ def build_query_filters(
     filters: dict,
     fields: list[ModelFieldWidgetSchema],
     exclude: tuple[str, ...],
-) -> dict[tuple[str, str], bool | None | str | list]:
+) -> dict[tuple[str, str], bool | str | list | None]:
     """Build the sanitized ``{(field_name, condition): value}`` filter dict.
 
     Resolves each key's field so value coercion (true/false/null) can be applied
@@ -115,7 +115,7 @@ def build_query_filters(
     :param exclude: keys to skip (search, sort_by, offset, limit).
     :return: sanitized filters dict.
     """
-    result: dict[tuple[str, str], bool | None | str | list] = {}
+    result: dict[tuple[str, str], bool | str | list | None] = {}
     for key, value in filters.items():
         if key in exclude:
             continue
