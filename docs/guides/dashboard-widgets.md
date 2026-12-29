@@ -149,3 +149,24 @@ async def sales_chart(self, payload: WidgetActionInputSchema) -> WidgetActionRes
 
 Complete widget examples for every ORM are in
 [Registering models](registering-models.md#complete-examples).
+
+## Refresh a report without starting a second job
+
+**Refresh** in the results toolbar or expanded view repeats the last query.
+If every call queues a report, checking progress queues another one.
+
+In the [stock report example](https://github.com/primitivesystemsdev/examples/tree/main/python/fastadmin_stock),
+`forecast()` saves one request and checks the same stock revision on later
+calls. After setup, add `"stock_report"` to `UserModelAdmin.widget_actions`.
+
+```python
+    @widget_action(tab="Sales", title="Start or check stock report")
+    async def stock_report(self, payload: WidgetActionInputSchema) -> WidgetActionResponseSchema:
+        from asyncio import to_thread
+        from fastadmin_stock.stock_report import forecast
+
+        return WidgetActionResponseSchema(data=[await to_thread(forecast)])
+```
+
+Check access on each call. Enforce a unique key per owner and input revision
+in the queue so concurrent refreshes can't create two jobs.
